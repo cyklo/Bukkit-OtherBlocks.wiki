@@ -7,11 +7,37 @@ Please see the [[Configuration Tips]] page for ideas and ways to achieve specifi
 Installing
 ----------
 
-To install, simply move the jar file to **plugins/otherblocks.jar**
+Simply copy the jar file to **plugins/otherblocks.jar**. Out of the box, OtherBlocks does nothing. To make it do what you want, you must edit the file **plugins/otherblocks/config.yml**. An example file is supplied. The syntax of the file is as follows.
 
-Out of the box, OtherBlocks does nothing. To make it do what you want, you must edit
-the file **plugins/otherblocks/config.yml**. A sample configuration is provided for you (_config.sample.yml_),
-but here is another:
+For block, item, color and mob names see the following:
+- Blocks and items: [Material.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/Material.java)
+- Colors: [DyeColor.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/DyeColor.java)
+- Mob names: **"CREATURE_"**, followed by a value from [CreatureType.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/entity/CreatureType.java)
+
+```yaml
+otherblocks:
+
+     NAME_OF_ORIGINAL_BLOCK_OR_MOB:
+
+         - tool: NAME_OF_TOOL (or ALL for all tools. You can also use a list, like [toola, toolb] )
+           drop: NAME_OF_NEW_DROP
+           world: NAME_OF_WORLD (optional, you can also use a list like [worlda, worldb] )
+           color: COLOUR_OF_NEW_BLOCK (default WHITE, only applies to WOOL/DYE/INK_SACK drops)
+           quantity: AMOUNT_OF_NEW_DROP (optional, default 1)
+           damage: TOOL_DAMAGE (optional, default 1)
+           chance: DROP_PROBABILITY_PERCENTAGE (optional, default 100, decimals OK)
+
+        - tool: (another tool if you want one)
+
+    ANOTHER_BLOCK:
+
+        - tool: (etc, etc)
+```
+
+A Better Example
+----------
+
+Here is another example we shall go through bit-by-bit:
 
 ```yaml
 priority: lowest
@@ -38,4 +64,20 @@ otherblocks:
           world: creeperworld
 ```
 
-Let's go through this config file piece by piece:
+- You can probably ignore the first two lines, as they are general options that govern the whole plugin:
+  - **priority** lets you try to fix compatibility issues with other plugins: acceptable values are `lowest`, `low`, `normal`, `high` and `highest`.
+  - **verbosity** governs how much information is printed to the console. By default, `normal` prints every single substitution that OtherBlocks will make. If you have many substitutions, set this to `low` to hide them. It will still print error messages.
+
+- "**otherblocks:**" starts the main block of substitutions. Note that from this point on, every line is indented by **at least four spaces, _not tabs_**
+
+
+  - The first is for when you break a _sand_ block:
+    - If you break it with a _gold spade_, you always get _glass_
+    - If you break it with a _diamond shovel_, you get _glowstone_ 50% of the time, otherwise sand.
+    - The rest of the time, it always drops sand.
+
+  - The second shows the list syntax. If you break _coal ore_ with either a _diamond_ or _gold pickaxe_, you get two _netherrack_ blocks.
+
+  - The third shows the "all" keyword. Leaves drop apples 5% of the time, regardless of tool.
+
+  - The last shows a mob drop and the multiworld option. If you kill a creeper, with a diamond sword, in the world called "_creeperworld_", it drops a diamond.
