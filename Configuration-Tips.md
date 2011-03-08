@@ -48,3 +48,11 @@ Makes one in 12 leaf blocks broken by hand drop an apple!
          - tool: AIR
            drop: APPLE
            chance: 8.33
+
+### Drop from all but one tool
+
+    SAND:
+        - tool: DIAMOND_SPADE
+          drop: SAND
+        - tool: ALL
+          drop: EGG
