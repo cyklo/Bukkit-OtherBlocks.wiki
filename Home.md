@@ -2,7 +2,7 @@ OtherBlocks is a plugin for the Minecraft Bukkit API that lets you change what b
 
 For the latest binary download, see the ongoing discussion thread on the Bukkit forums: <http://forums.bukkit.org/threads/4072/>
 
-Please see the [[Configuration Tips]] page for ideas and ways to achieve specific functionality with OtherBlocks
+Please see the [[Configuration Tips|Configuration-Tips]] page for ideas and ways to achieve specific functionality with OtherBlocks
 
 Installing
 ----------
