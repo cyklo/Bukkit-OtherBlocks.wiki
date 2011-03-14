@@ -15,9 +15,9 @@ For block, item, color and mob names see the following:
 - Colors: [DyeColor.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/DyeColor.java)
 - Mob names: **"CREATURE_"**, followed by a value from [CreatureType.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/entity/CreatureType.java)
 
-There also exist some special values. For these, do not define a tool - instead start the drop definitions with a "- drop:" line.
+There also exist some special values which are independent of the player. For these, do not define a tool - instead start the drop definitions with a **_- drop:_** line.
 
-- **SPECIAL_LEAFDECAY** - defines what happens when a leaf block decays. For this definition, the "tool" line can be omitted and start the block with "- drop".
+- **SPECIAL_LEAFDECAY** - defines what happens when a leaf block decays.
 
 ```yaml
 otherblocks:
