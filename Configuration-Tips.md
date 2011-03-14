@@ -56,3 +56,19 @@ Makes one in 12 leaf blocks broken by hand drop an apple!
           drop: SAND
         - tool: ALL
           drop: EGG
+
+### Mix up the leaf decay drops a bit
+
+    SPECIAL_LEAFDECAY:
+        - drop: AIR
+          chance: 100
+        - drop: SAPLING
+          chance: 10
+        - drop: STICK
+          chance: 10
+        - drop: APPLE
+          chance: 5
+        - drop: SPIDER
+          chance: 0.5
+        - drop: GOLDEN_APPLE
+          chance: 0.1
