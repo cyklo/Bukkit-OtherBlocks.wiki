@@ -67,6 +67,9 @@ otherblocks:
         - tool: DIAMOND_SWORD
           drop: DIAMOND
           world: creeperworld
+    SPECIAL_LEAFDECAY:
+        - drop: APPLE
+          chance: 10
 ```
 
 - You can probably ignore the first two lines, as they are general options that govern the whole plugin:
@@ -85,4 +88,6 @@ otherblocks:
 
   - The third shows the "all" keyword. Leaves drop apples 5% of the time, regardless of tool.
 
-  - The last shows a mob drop and the multiworld option. If you kill a creeper, with a diamond sword, in the world called "_creeperworld_", it drops a diamond.
+  - The fourth shows a mob drop and the multiworld option. If you kill a creeper, with a diamond sword, in the world called "_creeperworld_", it drops a diamond.
+
+  - The final shows the special "leaf decay" event. Leaves decaying drop an apple 10% of the time - less than if you break by hand, in this example.
