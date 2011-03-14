@@ -68,7 +68,7 @@ Makes one in 12 leaf blocks broken by hand drop an apple!
           chance: 10
         - drop: APPLE
           chance: 5
-        - drop: SPIDER
+        - drop: CREATURE_SPIDER
           chance: 0.5
         - drop: GOLDEN_APPLE
           chance: 0.1
