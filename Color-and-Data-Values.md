@@ -20,44 +20,44 @@ otherblocks:
 The data values you are allowed to use depend on which block you are tying the data value to. Note that, if not listed here, you can always use the raw data values as given in the minecraft wiki (e.g. WOOL@14 and WOOL@RED give the same result).
 
 ### WOOL, DYE and INK_SACK
-WHITE
-ORANGE
-MAGENTA
-LIGHT_BLUE
-YELLOW
-LIME
-PINK
-GRAY
-SILVER
-CYAN
-PURPLE
-BLUE
-BROWN
-GREEN
-RED
-BLACK
+* WHITE
+* ORANGE
+* MAGENTA
+* LIGHT_BLUE
+* YELLOW
+* LIME
+* PINK
+* GRAY
+* SILVER
+* CYAN
+* PURPLE
+* BLUE
+* BROWN
+* GREEN
+* RED
+* BLACK
 
 ### LOG and LEAVES
-GENERIC
-BIRCH
-REDWOOD
+* GENERIC
+* BIRCH
+* REDWOOD
 
 ### COAL
-COAL
-CHARCOAL
+* COAL
+* CHARCOAL
 
 ### CROPS
-SEEDED
-GERMINATED
-VERY_SMALL
-SMALL
-MEDIUM
-TALL
-VERY_TALL
-RIPE
+* SEEDED
+* GERMINATED
+* VERY_SMALL
+* SMALL
+* MEDIUM
+* TALL
+* VERY_TALL
+* RIPE
 
 ### STEP and DOUBLE_STEP
-STONE
-COBBLESTONE
-SANDSTONE
-WOOD
+* STONE
+* COBBLESTONE
+* SANDSTONE
+* WOOD
