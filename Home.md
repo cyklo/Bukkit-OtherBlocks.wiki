@@ -62,7 +62,7 @@ otherblocks:
     COAL_ORE:
         - tool: [GOLD_PICKAXE, DIAMOND_PICKAXE]
           drop: NETHERRACK
-          quantity: 2
+          quantity: 2-4
     LEAVES@BIRCH:
         - tool: ALL
           drop: APPLE
@@ -88,7 +88,7 @@ otherblocks:
     - If you break it with a _diamond shovel_, you get _glowstone_ 50% of the time, otherwise sand.
     - The rest of the time, it always drops sand.
 
-  - The second shows the list syntax. If you break _coal ore_ with either a _diamond_ or _gold pickaxe_, you get two _netherrack_ blocks.
+  - The second shows the list syntax and how to have a randomized drop quantity. If you break _coal ore_ with either a _diamond_ or _gold pickaxe_, you get between two and four _netherrack_ blocks.
 
   - The third shows the "all" keyword, and how to select the original block data type. Birch tree leaves drop apples 5% of the time, regardless of tool. Leaves from other trees do not change their behaviour.
 
