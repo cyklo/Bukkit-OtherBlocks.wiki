@@ -4,6 +4,8 @@ For the latest binary download, see the ongoing discussion thread on the Bukkit 
 
 Please see the [[Configuration Tips|Configuration-Tips]] page for ideas and ways to achieve specific functionality with OtherBlocks
 
+For data values ("color"), see [[Color and Data Values]]
+
 Installing
 ----------
 
