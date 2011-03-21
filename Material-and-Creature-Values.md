@@ -228,6 +228,7 @@ Note that these values are a superset of those values given in the Material Enum
       <ul>
         <li>ANY <i>(also ALL)</i></li>
         <li>DYE <i>(same as INK_SACK)</i></li>
+        <li>CONTENTS <i>(for e.g. furnaces)</i></li>
         <li>SPECIAL_LEAFDECAY <i><br />(only for <code>BLOCK:</code>)</i></li>
       </ul>
       <br /><br />
