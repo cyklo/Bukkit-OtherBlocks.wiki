@@ -4,7 +4,7 @@ For the latest binary download, see the ongoing discussion thread on the Bukkit 
 
 Please see the [[Configuration Tips|Configuration-Tips]] page for ideas and ways to achieve specific functionality with OtherBlocks
 
-For valid block, item, creature and tool values, see [[Material and Creature values|Material-and-Creature-Values]]
+For valid block, item, creature and tool values, see [[Material and Creature Values|Material-and-Creature-Values]]
 For valid data values ("color"), see [[Color and Data Values|Color-and-Data-Values]]
 
 Installing
