@@ -61,7 +61,7 @@ otherblocks:
         - tool: [GOLD_PICKAXE, DIAMOND_PICKAXE]
           drop: NETHERRACK
           quantity: 2
-    LEAVES:
+    LEAVES@BIRCH:
         - tool: ALL
           drop: APPLE
           chance: 5
@@ -88,7 +88,7 @@ otherblocks:
 
   - The second shows the list syntax. If you break _coal ore_ with either a _diamond_ or _gold pickaxe_, you get two _netherrack_ blocks.
 
-  - The third shows the "all" keyword. Leaves drop apples 5% of the time, regardless of tool.
+  - The third shows the "all" keyword, and how to select the original block data type. Birch tree leaves drop apples 5% of the time, regardless of tool. Leaves from other trees do not change their behaviour.
 
   - The fourth shows a mob drop and the multiworld option. If you kill a creeper, with a diamond sword, in the world called "_creeperworld_", it drops a diamond.
 
