@@ -13,16 +13,6 @@ Installing
 
 Simply copy the jar file to **plugins/otherblocks.jar**. Out of the box, OtherBlocks does nothing. To make it do what you want, you must edit the file **plugins/otherblocks/config.yml**. An example file is supplied. The syntax of the file is as follows.
 
-For block, item, color and mob names see the following:
-
-- Blocks and items: [Material.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/Material.java)
-- Colors: [DyeColor.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/DyeColor.java)
-- Mob names: **"CREATURE_"**, followed by a value from [CreatureType.java](https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/entity/CreatureType.java)
-
-There also exist some special values which are independent of the player. For these, do not define a tool - instead start the drop definitions with a **_- drop:_** line.
-
-- **SPECIAL_LEAFDECAY** - defines what happens when a leaf block decays.
-
 ```yaml
 otherblocks:
 
