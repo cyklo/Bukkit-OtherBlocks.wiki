@@ -7,7 +7,7 @@ Note that these values are a superset of those values given in the Material Enum
   <tr><th>Special Values</th></tr>
   <tr><td><ul style="padding:0">
     <li><b>ANY / ALL</b> - used in the <i>tool:</i> slot, allows any weapon to be used.</li>
-    <li><b>NOTHING</b> - used as a <i>drop:</i>, prevents the default drop from ever occurring </li>
+    <li><b>NOTHING</b> - shorthand for <i>AIR</i>. When used as a <i>drop</i>, prevents the default drop from ever occurring </li>
     <li><b>DEFAULT</b> - used as a <i>drop:</i>, allows the default drop to occur along with whatever else drops.</li>
     <li><b>DYE</b> - shorthand for <i>INK_SACK</i></li>
     <li><b>CONTENTS</b> - used in the <i>drop:</i> slot, drops the contents of the block (for e.g. furnaces)</li>
