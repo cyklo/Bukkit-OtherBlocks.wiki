@@ -8,30 +8,62 @@ For valid block, item, creature and tool values, see [[Material and Creature Val
 
 For valid data values ("color"), see [[Color and Data Values|Color-and-Data-Values]]
 
-Installing
+Installing and Configuring
 ----------
 
-Simply copy the jar file to **plugins/otherblocks.jar**. Out of the box, OtherBlocks does nothing. To make it do what you want, you must edit the file **plugins/otherblocks/config.yml**. An example file is supplied. The syntax of the file is as follows.
+Simply copy the jar file to **plugins/otherblocks.jar**. Out of the box, OtherBlocks does nothing. To make it do what you want, you must edit the file **plugins/otherblocks/config.yml**. An example file is supplied. The syntax of the file is as follows:
 
 ```yaml
 otherblocks:
 
-     NAME_OF_ORIGINAL_BLOCK_OR_MOB:
+     NAME_OF_ORIGINAL_BLOCK:
+     - tool: xxx
+       drop: xxx
+       world: xxx
+       color: xxx
+       quantity: xxx
+       damage: xxx
+       chance: xxx
 
-         - tool: NAME_OF_TOOL (or ALL for all tools. You can also use a list, like [toola, toolb] )
-           drop: NAME_OF_NEW_DROP
-           world: NAME_OF_WORLD (optional, you can also use a list like [worlda, worldb] )
-           color: COLOUR_OF_NEW_BLOCK (default WHITE, only applies to WOOL/DYE/INK_SACK drops)
-           quantity: AMOUNT_OF_NEW_DROP (optional, default 1)
-           damage: TOOL_DAMAGE (optional, default 1)
-           chance: DROP_PROBABILITY_PERCENTAGE (optional, default 100, decimals OK)
+     - tool: xxx
+       drop: xxx
+     
+     - tool: xxx (...and so on...)
 
-        - tool: (another tool if you want one)
-
-    ANOTHER_BLOCK:
-
-        - tool: (etc, etc)
+    NAME_OF_ORIGINAL_BLOCK@DATA_VALUE:
+    - tool: (...and so on...)
 ```
+
+Here are the definitions of what each part of this template does:
+
+- **NAME_OF_ORIGINAL_ITEM:** this is the block or entity for which you want to change the materials dropped. This can be any block or any creature from the [[Material and Creature Values|Material-and-Creature-Values]] list.
+
+- **NAME_OF_ORIGINAL_BLOCK@DATA_VALUE:** this is how you specify an optional "data value" to match for the block type. There are three different ways you can specify the data value:
+  - You can use a named data type as listed in the [[Color and Data Values|Color-and-Data-Values]] page, e.g. _WOOL@RED_ or _LEAVES@BIRCH_
+  - You can use a number that corresponds to the internal data values that Minecraft recognizes as listed on <http://www.minecraftwiki.net/wiki/Data_values>, e.g. _WOOL@9_ for cyan wool
+  - You can specify a range of numerical values with the syntax **@RANGE-x-y**, e.g. for all crops except fully grown, use _CROPS@RANGE-0-6_
+
+- **tool:** is the weapon that must be used. It can be pretty much any value from the [[Material and Creature Values|Material-and-Creature-Values]] page. It is **_REQUIRED_** unless the original block is a _SPECIAL_ event. There are a few special cases worth mentioning though:
+  - If any tool is acceptable, use the value **ANY**
+  - If you want the player to use an empty hand, set the value to **AIR**
+  - If you want to specify multiple different tools, use the list syntax, e.g. _[ANY_SWORD, DIAMOND_SPADE]_
+  - If the original block is a creature, you can set what it drops if killed by another creature (e.g. _CREATURE_SKELETON_) or by another means (e.g. _DAMAGE_FIRE_)
+  - You 
+
+- **drop:** is what block you want to be dropped. It can be any block, item or creature.
+
+- **world:** specifies which worlds this applies to. This is **_OPTIONAL_**, and by default drops occur in all worlds.
+  - You can also use the list syntax to specify multiple worlds, e.g. _[worlda, worldb]_
+
+- **color:** lets you set the data value of the dropped item. See the [[Color and Data Values|Color-and-Data-Values]] page.
+
+- **quantity:** lets you set how many items you want to be dropped. This is **_OPTIONAL_** and defaults to 1.
+  - You can also set a range of values for a randomized quantity, e.g. _quantity: 3-5__
+
+- **damage:** lets you set how much damage the event does to the tool you are holding. This is **_OPTIONAL_** and defaults to 1.
+  - This value only applies to tools and armour, things such as dyes will not change colour.
+
+- **chance:** lets you set a probability for the drop to occur as a percentage. This is **_OPTIONAL_** and defaults to 100. You can also set values less than 1%, e.g 0.001 for a tenth of a percent.
 
 A Better Example
 ----------

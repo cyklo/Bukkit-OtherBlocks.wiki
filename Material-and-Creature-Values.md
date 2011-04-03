@@ -97,7 +97,8 @@ Note that these values are a superset of those values given in the Material Enum
         <li>JACK_O_LANTERN</li>
         <li>CAKE_BLOCK</li>
         <li>DIODE_BLOCK_OFF</li>
-        <li>DIODE_BLOCK_ON</li>
+        <li>DIODE_BLOCKi_ON</li>
+        <li>LOCKED_CHEST</li>
       </ul>
     </td>
     <td valign="top">
@@ -203,6 +204,7 @@ Note that these values are a superset of those values given in the Material Enum
         <li>CAKE</li>
         <li>BED</li>
         <li>DIODE</li>
+        <li>COOKIE</li>
         <li>GOLD_RECORD</li>
         <li>GREEN_RECORD</li>
       </ul>
@@ -213,14 +215,17 @@ Note that these values are a superset of those values given in the Material Enum
         <li>CREATURE_COW</li>
         <li>CREATURE_CREEPER</li>
         <li>CREATURE_GHAST</li>
+        <li>CREATURE_GIANT</li>
+        <li>CREATURE_MONSTER</li>
         <li>CREATURE_PIG</li>
         <li>CREATURE_PIG_ZOMBIE</li>
         <li>CREATURE_SHEEP</li>
         <li>CREATURE_SKELETON</li>
-        <li>CREATURE_SPIDER</li>
-        <li>CREATURE_ZOMBIE</li>
-        <li>CREATURE_SQUID</li>
         <li>CREATURE_SLIME</li>
+        <li>CREATURE_SPIDER</li>
+        <li>CREATURE_SQUID</li>
+        <li>CREATURE_WOLF</li>
+        <li>CREATURE_ZOMBIE</li>
       </ul>
     </td>
     <td valign="top">
@@ -248,6 +253,18 @@ Note that these values are a superset of those values given in the Material Enum
         <li>ANY_CHESTPLATE</li>
         <li>ANY_LEGGINGS</li>
         <li>ANY_BOOTS</li>
+      </ul>
+      <br /><br />
+      <b>Damage-based weapons:</b>
+      <ul>
+        <li>DAMAGE_FIRE</li>
+        <li>DAMAGE_ENTITY_ATTACK</li>
+        <li>DAMAGE_BLOCK_EXPLOSION</li>
+        <li>DAMAGE_ENTITY_EXPLOSION</li>
+        <li>DAMAGE_CONTACT</li>
+        <li>DAMAGE_DROWNING</li>
+        <li>DAMAGE_FALL</li>
+        <li>DAMAGE_SUFFOCATION</li>
       </ul>
     </td>
   </tr>
