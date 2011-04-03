@@ -2,12 +2,54 @@ The values which you can specify for your `BLOCK:`, `tool:` and `drop:` fields a
 
 Note that these values are a superset of those values given in the Material Enum built in to bukkit. New values will automatically work.
 
-<table>
+### OtherBlocks custom values
+<table width="100%">
+  <tr><th>Special Values</th></tr>
+  <tr><td><ul style="padding:0">
+    <li><b>ANY / ALL</b></i> - used in the <i>tool:</i> slot, allows any weapon to be used.</li>
+    <li><b>DYE</b> - shorthand for <i>INK_SACK</i></li>
+    <li><b>CONTENTS</b> - used in the <i>drop:</i> slot, drops the contents of the block (for e.g. furnaces)</li>
+    <li><b>SPECIAL_LEAFDECAY</b> - used in the <i>BLOCK:</i> slot, sets the drops for when leaves decay</li>
+    <br />
+  </ul></td></tr>
+  <tr><th>Collective names (used for `BLOCK:` or `tool:`)</th></tr>
+  <tr><td><ul> 
+    <li><b>ANY_FURNACE</b> - <i>FURNACE</i> or <i>BURNING_FURNACE</i></li>
+    <li><b>ANY_SIGN</b> - <i>SIGN_POST</i> or <i>WALL_SIGN</i> or <i>SIGN</i></li>
+    <li><b>ANY_REDSTONE_ORE</b> - <i>REDSTONE_ORE</i> or <i>GLOWING_REDSTONE_ORE</i></li>
+    <li><b>ANY_REDSTONE_TORCH</b> - <i>REDSTONE_TORCH_OFF</i> or <i>REDSTONE_TORCH_ON</i></li>
+    <li><b>ANY_DIODE_BLOCK</b> - <i>DIODE_BLOCK_OFF</i> or <i>DIODE_BLOCK_ON</i></li>
+    <li><b>ANY_SPADE</b> - <i>WOOD_SPADE</i> or <i>STONE_SPADE</i> or <i>GOLD_SPADE</i> or <i>IRON_SPADE</i> or <i>DIAMOND_SPADE</i></li>
+    <li><b>ANY_AXE</b> - <i>WOOD_AXE</i> or <i>STONE_AXE</i> or <i>GOLD_AXE</i> or <i>IRON_AXE</i> or <i>DIAMOND_AXE</i></li>
+    <li><b>ANY_HOE</b> - <i>WOOD_HOE</i> or <i>STONE_HOE</i> or <i>GOLD_HOE</i> or <i>IRON_HOE</i> or <i>DIAMOND_HOE</i></li>
+    <li><b>ANY_PICKAXE</b> - <i>WOOD_PICKAXE</i> or <i>STONE_PICKAXE</i> or <i>GOLD_PICKAXE</i> or <i>IRON_PICKAXE</i> or <i>DIAMOND_PICKAXE</i></li>
+    <li><b>ANY_SWORD</b> - <i>WOOD_SWORD</i> or <i>STONE_SWORD</i> or <i>GOLD_SWORD</i> or <i>IRON_SWORD</i> or <i>DIAMOND_SWORD</i></li>
+    <li><b>ANY_HELMET</b> - <i>LEATHER_HELMET</i> or <i>CHAINMAIL_HELMET</i> or <i>GOLD_HELMET</i> or <i>IRON_HELMET</i> or <i>DIAMOND_HELMET</i></li>
+    <li><b>ANY_CHESTPLATE</b> - <i>LEATHER_CHESTPLATE</i> or <i>CHAINMAIL_CHESTPLATE</i> or <i>GOLD_CHESTPLATE</i> or <i>IRON_CHESTPLATE</i> or <i>DIAMOND_CHESTPLATE</i></li>
+    <li><b>ANY_LEGGINGS</b> - <i>LEATHER_LEGGINGS</i> or <i>CHAINMAIL_LEGGINGS</i> or <i>GOLD_LEGGINGS</i> or <i>IRON_LEGGINGS</i> or <i>DIAMOND_LEGGINGS</i></li>
+    <li><b>ANY_BOOTS</b> - <i>LEATHER_BOOTS</i> or <i>CHAINMAIL_BOOTS</i> or <i>GOLD_BOOTS</i> or <i>IRON_BOOTS</i> or <i>DIAMOND_BOOTS</i></li>
+    <br />
+  </ul></td></tr>
+  <tr><th>Damages (can be used as tools against creatures)</th></tr>
+  <tr><td><ul>
+    <li><b>DAMAGE_FIRE</b> - death by fire or lava</li>
+    <li><b>DAMAGE_ENTITY_ATTACK</b> - killed by an entity (for specific entities, use a <i>CREATURE</i> value)</li>
+    <li><b>DAMAGE_BLOCK_EXPLOSION</b> - killed by TNT or other exploding block</li>
+    <li><b>DAMAGE_ENTITY_EXPLOSION</b> - killed by a creeper or other exploding entity</li>
+    <li><b>DAMAGE_CONTACT</b> - killed by touching a block, such as a cactus</li>
+    <li><b>DAMAGE_DROWNING</b> - blub blub blub</li>
+    <li><b>DAMAGE_FALL</b> - AAAAAAAAAAAaaaaaaaaaaaaaa........</li>
+    <li><b>DAMAGE_SUFFOCATION</b> - mmphmmmphmmph.</li>
+    <br />
+  </ul></td></tr>
+</table>
+
+### Built-in values
+<table width="100%">
   <tr>
     <th>Blocks</th>
     <th>Items and tools</th>
     <th>Creatures</th>
-    <th>Special values</th>
   </th>
   <tr>
     <td valign="top">
@@ -226,45 +268,6 @@ Note that these values are a superset of those values given in the Material Enum
         <li>CREATURE_SQUID</li>
         <li>CREATURE_WOLF</li>
         <li>CREATURE_ZOMBIE</li>
-      </ul>
-    </td>
-    <td valign="top">
-      <b>Special items:</b>
-      <ul>
-        <li>ANY <i>(also ALL)</i></li>
-        <li>DYE <i>(same as INK_SACK)</i></li>
-        <li>CONTENTS <i>(for e.g. furnaces)</i></li>
-        <li>SPECIAL_LEAFDECAY <i><br />(only for <code>BLOCK:</code>)</i></li>
-      </ul>
-      <br /><br />
-      <b>Collective:</b>
-      <ul>
-        <li>ANY_FURNACE</li>
-        <li>ANY_SIGN</li>
-        <li>ANY_REDSTONE_ORE</li>
-        <li>ANY_REDSTONE_TORCH</li>
-        <li>ANY_DIODE_BLOCK</li>
-        <li>ANY_SPADE</li>
-        <li>ANY_AXE</li>
-        <li>ANY_HOE</li>
-        <li>ANY_PICKAXE</li>
-        <li>ANY_SWORD</li>
-        <li>ANY_HELMET</li>
-        <li>ANY_CHESTPLATE</li>
-        <li>ANY_LEGGINGS</li>
-        <li>ANY_BOOTS</li>
-      </ul>
-      <br /><br />
-      <b>Damage-based weapons:</b>
-      <ul>
-        <li>DAMAGE_FIRE</li>
-        <li>DAMAGE_ENTITY_ATTACK</li>
-        <li>DAMAGE_BLOCK_EXPLOSION</li>
-        <li>DAMAGE_ENTITY_EXPLOSION</li>
-        <li>DAMAGE_CONTACT</li>
-        <li>DAMAGE_DROWNING</li>
-        <li>DAMAGE_FALL</li>
-        <li>DAMAGE_SUFFOCATION</li>
       </ul>
     </td>
   </tr>
