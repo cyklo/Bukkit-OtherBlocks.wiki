@@ -23,7 +23,7 @@ Some cows in this world aren't very well... in fact some of them are so unwell, 
      CREATURE_COW:
          - tool: ALL
            drop: CREATURE_SPIDER
-           quantity: 3
+           quantity: 1-3
            chance: 5
 
 ### Glass drops glass
@@ -38,8 +38,7 @@ You want to make it drop air with 100% certainty. This stops the default drop fr
 
      SAND:
          - tool: ALL
-           drop: AIR
-           chance: 100
+           drop: NOTHING
 
 ### Apple harvest!
 Makes one in 12 leaf blocks broken by hand drop an apple!
