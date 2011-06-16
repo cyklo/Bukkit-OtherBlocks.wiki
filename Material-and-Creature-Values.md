@@ -114,6 +114,8 @@ Note that these values are a superset of those values given in the Material Enum
         <li>WOODEN_DOOR</li>
         <li>LADDER</li>
         <li>RAILS</li>
+        <li>DETECTOR_RAIL</li>
+        <li>POWERED_RAIL</li>
         <li>COBBLESTONE_STAIRS</li>
         <li>WALL_SIGN</li>
         <li>LEVER</li>
@@ -141,8 +143,11 @@ Note that these values are a superset of those values given in the Material Enum
         <li>JACK_O_LANTERN</li>
         <li>CAKE_BLOCK</li>
         <li>DIODE_BLOCK_OFF</li>
-        <li>DIODE_BLOCKi_ON</li>
+        <li>DIODE_BLOCK_ON</li>
         <li>LOCKED_CHEST</li>
+        <li>TRAP_DOOR</li>
+        <li>DEAD_BUSH</li>
+        <li>LONG_GRASS</li>
       </ul>
     </td>
     <td valign="top">
@@ -251,6 +256,7 @@ Note that these values are a superset of those values given in the Material Enum
         <li>COOKIE</li>
         <li>GOLD_RECORD</li>
         <li>GREEN_RECORD</li>
+        <li>WEB</li>
       </ul>
     </td>
     <td valign="top">
