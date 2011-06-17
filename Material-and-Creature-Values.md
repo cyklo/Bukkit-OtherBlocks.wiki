@@ -237,6 +237,7 @@ Note that these values are a superset of those values given in the Material Enum
         <li>SUGAR_CANE</li>
         <li>PAPER</li>
         <li>BOOK</li>
+        <li>MAP</li>
         <li>SLIME_BALL</li>
         <li>STORAGE_MINECART</li>
         <li>POWERED_MINECART</li>
