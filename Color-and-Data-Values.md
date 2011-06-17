@@ -62,5 +62,5 @@ The data values you are allowed to use depend on which block you are tying the d
 * SANDSTONE
 * WOOD
 
-### MAPS
+### MAP
 Just use the number of the map required.  Map number is shown in top left of maps (eg. map_9).
