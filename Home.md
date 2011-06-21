@@ -1,6 +1,6 @@
 OtherBlocks is a plugin for the Minecraft Bukkit API that lets you change what blocks and mobs drop when they die or are broken. It is very flexible, but out of the box does nothing. Please read the rest of this page to understand how to configure OtherBlocks to do what you want.
 
-For the latest binary download, see the ongoing discussion thread on the Bukkit forums: <http://forums.bukkit.org/threads/4072/>
+For the latest binary download, see the ongoing discussion thread on the Bukkit forums: <http://forums.bukkit.org/threads/21074/>
 
 Please see the [[Config Examples and Ideas]] page for ideas and ways to achieve specific functionality with OtherBlocks
 
