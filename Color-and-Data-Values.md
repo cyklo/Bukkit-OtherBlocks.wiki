@@ -64,3 +64,9 @@ The data values you are allowed to use depend on which block you are tying the d
 
 ### MAP
 Just use the number of the map required.  Map number is shown in top left of maps (eg. map_9).
+
+### CREATURES
+
+CREATURE_PIG@SADDLED, CREATURE_PIG@UNSADDLED
+CREATURE_WOLF@NEUTRAL, CREATURE_WOLF@TAMED, CREATURE_WOLF@ANGRY
+CREATURE_CREEPER@UNPOWERED, CREATURE_CREEPER@POWERED
