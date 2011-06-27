@@ -14,6 +14,9 @@ Here is a quick description of what my config block does.
 
 ```
 
+Examples to add: example of dropping an item with low durability, example of doing more damage to the tool used, example of money, example of events.
+
+
 Configuration samples
 ---------------------
 
