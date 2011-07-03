@@ -148,6 +148,8 @@ Note that these values are a superset of those values given in the Material Enum
         <li>TRAP_DOOR</li>
         <li>DEAD_BUSH</li>
         <li>LONG_GRASS</li>
+        <li>PISTON_BASE</li>
+        <li>PISTON_STICKY_BASE</li>
       </ul>
     </td>
     <td valign="top">
@@ -258,6 +260,7 @@ Note that these values are a superset of those values given in the Material Enum
         <li>GOLD_RECORD</li>
         <li>GREEN_RECORD</li>
         <li>WEB</li>
+        <li>SHEARS</li>
       </ul>
     </td>
     <td valign="top">
