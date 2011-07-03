@@ -268,14 +268,16 @@ Note that these values are a superset of those values given in the Material Enum
         <li>CREATURE_CHICKEN</li>
         <li>CREATURE_COW</li>
         <li>CREATURE_CREEPER</li>
-<li>* (note: can use @UNPOWERED, @POWERED)</li>
-      </ul><br/><ul>
+      </ul>
+* (note: can use @UNPOWERED, @POWERED)
+<br/><ul>
         <li>CREATURE_GHAST</li>
         <li>CREATURE_GIANT</li>
         <li>CREATURE_MONSTER</li>
         <li>CREATURE_PIG</li>
-<li>* (note: can use @UNSADDLED, @SADDLED)</li>
-      </ul><br/><ul>
+      </ul>
+* (note: can use @UNSADDLED, @SADDLED)
+<br/><ul>
         <li>CREATURE_PIG_ZOMBIE</li>
         <li>CREATURE_SHEEP</li>
         <li>CREATURE_SKELETON</li>
@@ -283,8 +285,9 @@ Note that these values are a superset of those values given in the Material Enum
         <li>CREATURE_SPIDER</li>
         <li>CREATURE_SQUID</li>
         <li>CREATURE_WOLF</li>
-<li>* (note: can use @TAME, @NEUTRAL, @ANGRY)</li>
-      </ul><br/><ul>
+      </ul>
+* (note: can use @TAME, @NEUTRAL, @ANGRY)
+<br/><ul>
         <li>CREATURE_ZOMBIE</li>
       </ul>
     </td>
