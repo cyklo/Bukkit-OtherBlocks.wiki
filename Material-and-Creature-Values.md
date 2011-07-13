@@ -4,14 +4,29 @@ Note that these values are a superset of those values given in the Material Enum
 
 ### OtherBlocks custom values
 <table width="100%">
-  <tr><th>Special Values</th></tr>
+  <tr><th>Special Values - Block</th></tr>
+  <tr><td><ul style="padding:0">
+    <li><b>PLAYER</b> - set what drops what a player is killed, can also use PLAYER@name</li>
+    <li><b>PLAYERGROUP@name</b> - set what drops what a player within the named permission group is killed</li>
+    <li><b>SPECIAL_LEAFDECAY</b> - sets the drops for when leaves decay</li>
+    <br />
+  </ul></td></tr>
+  <tr><th>Special Values - Tool</th></tr>
   <tr><td><ul style="padding:0">
     <li><b>ANY / ALL</b> - used in the <i>tool:</i> slot, allows any weapon to be used.</li>
-    <li><b>NOTHING</b> - shorthand for <i>AIR</i>. When used as a <i>drop</i>, prevents the default drop from ever occurring </li>
-    <li><b>DEFAULT</b> - used as a <i>drop:</i>, allows the default drop to occur along with whatever else drops.</li>
+    <li><b>NOTHING</b> - shorthand for <i>AIR</i>. When used as a <i>tool</i>, represents an empty hand </li>
+    <li><b>DYE</b> - shorthand for <i>INK_SACK</i></li>
+    <br />
+  </ul></td></tr>
+  <tr><th>Special Values - Drop</th></tr>
+  <tr><td><ul style="padding:0">
+    <li><b>NOTHING</b> - shorthand for <i>AIR</i>. Prevents the default drop from ever occurring </li>
+    <li><b>DEFAULT</b> - allows the default drop to occur along with whatever else drops.</li>
+    <li><b>MONEY</b> - give (or take) money as per amount in <i>quantity:</i> parameter.</li>
     <li><b>DYE</b> - shorthand for <i>INK_SACK</i></li>
     <li><b>CONTENTS</b> - used in the <i>drop:</i> slot, drops the contents of the block (for e.g. furnaces)</li>
-    <li><b>SPECIAL_LEAFDECAY</b> - used in the <i>BLOCK:</i> slot, sets the drops for when leaves decay</li>
+    <li><b>DENY</b> - for block break only, denies the block from breaking at all, other drops may still occur</li>
+    <li><b>NODROP</b> - for PLAYER only, default for a player is to drop default inventory, use this if you want killed players to drop no inventory items</li>
     <br />
   </ul></td></tr>
   <tr><th>Collective names (used for `BLOCK:` or `tool:`)</th></tr>
