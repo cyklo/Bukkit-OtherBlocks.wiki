@@ -5,8 +5,7 @@ There are two places you can specify an additional data value:
 otherblocks:
     SAND:
         - tool: ALL
-          drop: WOOL
-          color: RED
+          drop: WOOL@RED
 ```
 
 1. In the original block specifier:
@@ -19,7 +18,7 @@ otherblocks:
 
 The data values you are allowed to use depend on which block you are tying the data value to. Note that, if not listed here, you can always use the raw data values as given in the minecraft wiki (e.g. WOOL@14 and WOOL@RED give the same result).
 
-### WOOL, DYE and INK_SACK
+### WOOL, DYE, INK_SACK & CREATURE_SHEEP
 * WHITE
 * ORANGE
 * MAGENTA
