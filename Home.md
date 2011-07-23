@@ -33,7 +33,7 @@ include-files:
     overhaul-zarius: no          # Zar's messy config (I run this with no other includes, at the moment)
 ```
 
-The syntax of the files (note: most of the parameters are optional) is as follows:
+The syntax of the files (note: all parameters are optional, see default values below) is as follows:
 
 ```yaml
 otherblocks:
@@ -76,28 +76,48 @@ Here are the definitions of what each part of this template does:
   - You can use a number that corresponds to the internal data values that Minecraft recognizes as listed on <http://www.minecraftwiki.net/wiki/Data_values>, e.g. _WOOL@9_ for cyan wool
   - You can specify a range of numerical values with the syntax **@RANGE-x-y**, e.g. for all crops except fully grown, use _CROPS@RANGE-0-6_
 
-- **tool:** is the weapon that must be used. It can be pretty much any value from the [[Material and Creature Values|Material-and-Creature-Values]] page. It defaults to **ANY** (note: tool has no meaning for a _SPECIAL_ event). There are a few special cases worth mentioning though:
+- **tool:** (default: **ANY**) is the weapon that must be used. It can be pretty much any value from the [[Material and Creature Values|Material-and-Creature-Values]] page. Note: tool has no meaning for a _SPECIAL_ event.
   - If any tool is acceptable, use the value **ANY**
   - If you want the player to use an empty hand, set the value to **AIR**
   - If you want to specify multiple different tools, use the list syntax, e.g. _[ANY_SWORD, DIAMOND_SPADE]_
   - If the original block is a creature, you can set what it drops if killed by another creature (e.g. _CREATURE_SKELETON_) or by another means (e.g. _DAMAGE_FIRE_)
-  - You 
+
+- **toolexcept:** specify a list of tools that should **not** trigger this drop.
 
 - **drop:** is what block you want to be dropped. It can be any block, item or creature. Defaults to **DEFAULT** if not specified.
+  - Can also add data/color values - eg. WOOL@RED, CREATURE_CREEPER@POWERED
 
-- **world:** specifies which worlds this applies to. This is **_OPTIONAL_**, and by default drops occur in all worlds.
+- **world:** specifies which worlds this applies to. By default drops occur in all worlds.
   - You can also use the list syntax to specify multiple worlds, e.g. _[worlda, worldb]_
 
 - **color:** lets you set the data value of the dropped item. See the [[Color and Data Values|Color-and-Data-Values]] page.
 
-- **quantity:** lets you set how many items you want to be dropped. This is **_OPTIONAL_** and defaults to 1.
+- **quantity:** (default: 1) lets you set how many items you want to be dropped.
   - You can also set a range of values for a randomized quantity, e.g. _quantity: 3-5__
 
-- **damage:** lets you set how much damage the event does to the tool you are holding. This is **_OPTIONAL_** and defaults to 1.
+- **damagetool:** (default: 1) lets you set how much damage the event does to the tool you are holding.
   - This value only applies to tools and armour, things such as dyes will not change colour.
 
-- **chance:** lets you set a probability for the drop to occur as a percentage. This is **_OPTIONAL_** and defaults to 100. You can also set values less than 1%, e.g 0.001 for a tenth of a percent.
+- **damageattacker:** (default: 0) deals damage to the player/attacker when a block if broken or creature killed.
 
+- **chance:** (default: 100%) lets you set a probability for the drop to occur as a percentage. You can also set values less than 1%, e.g 0.001 for a tenth of a percent.
+
+- **event:** optional special events that will occur if this drop is triggered. Events are: LIGHTNING, EXPLOSION, TREE (also TREE@BIG_TREE, TREE@BIRCH, TREE@REDWOOD, TREE@TALL_REDWOOD)
+
+- **weather:** string, or list, of weather conditions this drop applies to.  Can be RAIN, THUNDER or CLEAR.
+
+- **biomes:** list of biomes this drop applies to.
+
+- **time:** times this drop applies to - can be DAY or NIGHT.
+
+- **height:** specify a height condition, **must** be surrounded in quotations.  Can be "<#", "=#" or ">#" (eg. ">64" means the drop will only apply to blocks/creatures destroyed above y=64).
+
+- **exclusive:** can be any string.  This drop (if conditions are successful) will override any previous drops (other than those with the same "exclusive" string).  Eg. you have a lot of random drops on a block but only ever want one item to drop at a time.
+
+- **message:** a string or list of strings - this message appears whenever this drop meets all other conditions.
+  - you can use %q as a placeholder for the quantity (or currency for money) (eg. "You got %q dollars.")
+  - you can use &x for color codes (eg. &a, &3, &f, etc).  Use && for a single ampersand.
+ 
 - other parameters will be described later....
 
 A Better Example
