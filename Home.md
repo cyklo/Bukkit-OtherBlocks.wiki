@@ -1,30 +1,63 @@
 OtherBlocks is a plugin for the Minecraft Bukkit API that lets you change what blocks and mobs drop when they die or are broken. It is very flexible, but out of the box does nothing. Please read the rest of this page to understand how to configure OtherBlocks to do what you want.
 
-For the latest binary download, see the ongoing discussion thread on the Bukkit forums: <http://forums.bukkit.org/threads/21074/>
+For the latest download, see the Bukkit forum thread: <http://forums.bukkit.org/threads/21074/>
 
-Please see the [[Config Examples and Ideas]] page for ideas and ways to achieve specific functionality with OtherBlocks
+[[Config Examples and Ideas]] (ideas and ways to achieve specific functionality with OtherBlocks)
 
-For valid block, item, creature and tool values, see [[Material and Creature Values|Material-and-Creature-Values]]
+[[Material and Creature Values|Material-and-Creature-Values]] (block, item, creature and tool values)
 
-For valid data values ("color"), see [[Color and Data Values|Color-and-Data-Values]]
+[[Color and Data Values|Color-and-Data-Values]] (a list of valid color or data values)
+
+[[Configuration Parameters]]
 
 Installing and Configuring
 ----------
 
-Simply copy the jar file to **plugins/otherblocks.jar**. Out of the box, OtherBlocks does nothing. To make it do what you want, you must edit the file **plugins/otherblocks/config.yml**. An example file is supplied. The syntax of the file is as follows:
+Extract the files (jar and OtherBlocks folder) into your plugins folder. 
+
+Out of the box, OtherBlocks does nothing. To make it do what you want, edit the file **plugins/OtherBlocks/otherblocks-globalconfig.yml**. Example files are supplied and can be enabled simply by changing "no" to "yes".  Additional custom configuration can be included at the bottom of the global file or you can add your own files.  Drop parameters are details further down this page.
+
+```
+include-files: 
+## OtherBlocks example files
+    ob-fix_undroppables: no      # fix glass, bookshelf, boat and stairs drops
+    ob-goldtools-basic: no       # allow gold-pickaxe chance to get ice & glowstone, gold-hoe chance to get grass
+    ob-goldtools-smelt: no       # gold-pickaxe smelts ores to ingots, sand to glass, etc
+    ob-leaf_overhaul: no         # overhaul leaf drops (apples, cocoa beans, leaves, sticks & a very small chance of golden apple)
+    ob-playerdeath_zombie: no    # players drop zombies on death (that's it - see undead_chaos for more fun :D)
+    ob-undead_chaos: no          # the undead shall rise again! Includes players dropping zombies/skeletons
+#    ob-random_examples: no      # For crazy testing only :) Read through examples before activating.
+
+## Other users overhauls
+    overhaul-catballs: no        # great example/playable config from Catballs (disable "ob" configs before using this one, otherwise you might have too many drops)
+    overhaul-zarius: no          # Zar's messy config (I run this with no other includes, at the moment)
+```
+
+The syntax of the files (note: most of the parameters are optional) is as follows:
 
 ```yaml
 otherblocks:
 
      NAME_OF_ORIGINAL_BLOCK:
      - tool: xxx
+       toolexcept: xxx
        drop: xxx
-       world: xxx
        color: xxx
        quantity: xxx
-       damage: xxx
        chance: xxx
-
+       worlds: xxx
+       damagetool: xxx
+       damageattacker: xxx
+       event: xxx
+       weather: xxx
+       biomes: xxx
+       time: xxx
+       height: xxx
+       message: xxx
+       permissions: xxx
+       permissiongroups: xxx
+       exclusive: xxx
+       
      - tool: xxx
        drop: xxx
      
@@ -43,14 +76,14 @@ Here are the definitions of what each part of this template does:
   - You can use a number that corresponds to the internal data values that Minecraft recognizes as listed on <http://www.minecraftwiki.net/wiki/Data_values>, e.g. _WOOL@9_ for cyan wool
   - You can specify a range of numerical values with the syntax **@RANGE-x-y**, e.g. for all crops except fully grown, use _CROPS@RANGE-0-6_
 
-- **tool:** is the weapon that must be used. It can be pretty much any value from the [[Material and Creature Values|Material-and-Creature-Values]] page. It is **_REQUIRED_** unless the original block is a _SPECIAL_ event. There are a few special cases worth mentioning though:
+- **tool:** is the weapon that must be used. It can be pretty much any value from the [[Material and Creature Values|Material-and-Creature-Values]] page. It defaults to **ANY** (note: tool has no meaning for a _SPECIAL_ event). There are a few special cases worth mentioning though:
   - If any tool is acceptable, use the value **ANY**
   - If you want the player to use an empty hand, set the value to **AIR**
   - If you want to specify multiple different tools, use the list syntax, e.g. _[ANY_SWORD, DIAMOND_SPADE]_
   - If the original block is a creature, you can set what it drops if killed by another creature (e.g. _CREATURE_SKELETON_) or by another means (e.g. _DAMAGE_FIRE_)
   - You 
 
-- **drop:** is what block you want to be dropped. It can be any block, item or creature.
+- **drop:** is what block you want to be dropped. It can be any block, item or creature. Defaults to **DEFAULT** if not specified.
 
 - **world:** specifies which worlds this applies to. This is **_OPTIONAL_**, and by default drops occur in all worlds.
   - You can also use the list syntax to specify multiple worlds, e.g. _[worlda, worldb]_
@@ -64,6 +97,8 @@ Here are the definitions of what each part of this template does:
   - This value only applies to tools and armour, things such as dyes will not change colour.
 
 - **chance:** lets you set a probability for the drop to occur as a percentage. This is **_OPTIONAL_** and defaults to 100. You can also set values less than 1%, e.g 0.001 for a tenth of a percent.
+
+- other parameters will be described later....
 
 A Better Example
 ----------
