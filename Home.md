@@ -57,6 +57,7 @@ otherblocks:
        permissions: xxx
        permissiongroups: xxx
        exclusive: xxx
+       attackrange: xxx
        
      - tool: xxx
        drop: xxx
@@ -111,6 +112,11 @@ Here are the definitions of what each part of this template does:
 - **time:** times this drop applies to - can be DAY or NIGHT.
 
 - **height:** specify a height condition, **must** be surrounded in quotations.  Can be "<#", "=#" or ">#" (eg. ">64" means the drop will only apply to blocks/creatures destroyed above y=64).
+
+- **attackrange:** like the height condition this is **must** be surrounded in quotations. Specifies the range a mob is killed from as a condition for this drop.  Can be "<#", "=#" or ">#" (eg. ">10" means the drop will only occur if the mob was killed from more than 10 blocks away).
+  - This can be good for distinguishing between a player hitting a mob with a bow and killing a mob with a bow/arrow from a distance.  
+  - Note: bow/arrow tool is still considered **bow** as this is what the playing is holding.
+  - Larger distances can be good for rewarding good archers.
 
 - **exclusive:** can be any string.  This drop (if conditions are successful) will override any previous drops (other than those with the same "exclusive" string).  Eg. you have a lot of random drops on a block but only ever want one item to drop at a time.
 
