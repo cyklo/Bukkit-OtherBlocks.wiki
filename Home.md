@@ -58,6 +58,8 @@ otherblocks:
        permissiongroups: xxx
        exclusive: xxx
        attackrange: xxx
+       regions: xxx
+       delay: xxx
        
      - tool: xxx
        drop: xxx
@@ -124,6 +126,11 @@ Here are the definitions of what each part of this template does:
   - you can use %q as a placeholder for the quantity (or currency for money) (eg. "You got %q dollars.")
   - you can use &x for color codes (eg. &a, &3, &f, etc).  Use && for a single ampersand.
  
+ - **regions:** a string or list of **WorldGuard** region names (eg. [darkforest, diamondpeaks]) - this drop will only occur in any of the regions listed.
+
+ - **delay:** this drop will be delayed by the (integer) number of ticks given.  20 ticks generally equals 1 second (slower servers will mean that 20 ticks could be a longer time period).
+   - this can be combined with [[DropGroups]] to display a message when the block/creature is destroyed and have the drop/drops occur with another delayed message.
+
 - other parameters will be described later....
 
 A Better Example
