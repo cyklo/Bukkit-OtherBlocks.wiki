@@ -143,6 +143,10 @@ Here are the definitions of what each part of this template does:
 - **lightlevel:** drop will only occur based on the light-level of the block.  Format is the same as height above (eg. "<4", "=8", ">6") with any number between 0 & 15.
   - Note: this works on the maximum light-level for a block.  If a block is dark on one side and lit on the other the highest level will be considered.
 
+- **permissions:** (currently "Permissions" plugin only) specifies a permission based condition - eg. if you use "hunter" then add the "otherblocks.custom.hunter" permission to groups/players as needed.
+
+- **permissiongroups:** (currently "Permissions" plugin only) specifies a permission group (or list of groups) - eg. [miners, admins]
+
 - other parameters will be described later....
 
 A Better Example
