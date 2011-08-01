@@ -112,7 +112,7 @@ Here are the definitions of what each part of this template does:
 
 - **weather:** string, or list, of weather conditions this drop applies to.  Can be RAIN, THUNDER or CLEAR.
 
-- **biomes:** list of biomes this drop applies to.
+- **biomes:** list of [biomes](http://jd.bukkit.org/apidocs/org/bukkit/block/Biome.html) this drop applies to.
 
 - **time:** times this drop applies to - can be DAY or NIGHT.
 
