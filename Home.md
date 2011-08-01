@@ -60,6 +60,9 @@ otherblocks:
        attackrange: xxx
        regions: xxx
        delay: xxx
+       replacementblock: xxx
+       dropspread: xxx
+       lightlevel: xxx
        
      - tool: xxx
        drop: xxx
@@ -126,10 +129,19 @@ Here are the definitions of what each part of this template does:
   - you can use %q as a placeholder for the quantity (or currency for money) (eg. "You got %q dollars.")
   - you can use &x for color codes (eg. &a, &3, &f, etc).  Use && for a single ampersand.
  
- - **regions:** a string or list of **WorldGuard** region names (eg. [darkforest, diamondpeaks]) - this drop will only occur in any of the regions listed.
+- **regions:** a string or list of **WorldGuard** region names (eg. [darkforest, diamondpeaks]) - this drop will only occur in any of the regions listed.
+  - You can also use "-" to add regions this drop should not effect (eg. [-darkforest, -lapiswaters])
 
- - **delay:** this drop will be delayed by the (integer) number of ticks given.  20 ticks generally equals 1 second (slower servers will mean that 20 ticks could be a longer time period).
-   - this can be combined with [[DropGroups]] to display a message when the block/creature is destroyed and have the drop/drops occur with another delayed message.
+- **delay:** this drop will be delayed by the (integer) number of ticks given.  20 ticks generally equals 1 second (slower servers will mean that 20 ticks could be a longer time period).
+  - this can be combined with [[DropGroups]] to display a message when the block/creature is destroyed and have the drop/drops occur with another delayed message.
+
+- **replacementblock:** name (or integer ID) of the block to replace this with (rather than destroying).
+
+- **dropspread:** (default: TRUE) can be true, false or a percentage - if false items will drop in a single "itemstack" rather than as individual drops.  
+  - If 50% a single itemstack will drop 50% of the time and individual drops will occur the other 50%.
+
+- **lightlevel:** drop will only occur based on the light-level of the block.  Format is the same as height above (eg. "<4", "=8", ">6") with any number between 0 & 15.
+  - Note: this works on the maximum light-level for a block.  If a block is dark on one side and lit on the other the highest level will be considered.
 
 - other parameters will be described later....
 
