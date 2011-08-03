@@ -107,6 +107,7 @@ Here are the definitions of what each part of this template does:
 - **damageattacker:** (default: 0) deals damage to the player/attacker when a block if broken or creature killed.
 
 - **chance:** (default: 100%) lets you set a probability for the drop to occur as a percentage. You can also set values less than 1%, e.g 0.001 for a tenth of a percent.
+  - Percentage sign is optional (eg. can be 50% or just 50).
 
 - **event:** optional special events that will occur if this drop is triggered. Events are: LIGHTNING, EXPLOSION, TREE (also TREE@BIG_TREE, TREE@BIRCH, TREE@REDWOOD, TREE@TALL_REDWOOD)
 
