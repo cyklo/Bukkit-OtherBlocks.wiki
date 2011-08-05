@@ -39,38 +39,44 @@ The syntax of the files (note: all parameters are optional, see default values b
 otherblocks:
 
      NAME_OF_ORIGINAL_BLOCK:
+     - xxxx: xxx
+       xxxx: xxx
+
      - tool: xxx
-       toolexcept: xxx
        drop: xxx
+     
+     - drop: xxx (...and so on...)
+
+    NAME_OF_ORIGINAL_BLOCK@DATA_VALUE:
+    - tool: (...and so on...)
+
+
+# Conditions:
+       toolexcept: xxx
        color: xxx
        quantity: xxx
        chance: xxx
        worlds: xxx
-       damagetool: xxx
-       damageattacker: xxx
-       event: xxx
        weather: xxx
        biomes: xxx
        time: xxx
        height: xxx
-       message: xxx
        permissions: xxx
        permissiongroups: xxx
        exclusive: xxx
        attackrange: xxx
        regions: xxx
+       lightlevel: xxx
+
+# Actions
+       drop: xxx
+       damagetool: xxx
+       damageattacker: xxx
+       event: xxx
+       message: xxx
        delay: xxx
        replacementblock: xxx
        dropspread: xxx
-       lightlevel: xxx
-       
-     - tool: xxx
-       drop: xxx
-     
-     - tool: xxx (...and so on...)
-
-    NAME_OF_ORIGINAL_BLOCK@DATA_VALUE:
-    - tool: (...and so on...)
 ```
 
 Here are the definitions of what each part of this template does:
@@ -91,7 +97,7 @@ Here are the definitions of what each part of this template does:
 - **toolexcept:** specify a list of tools that should **not** trigger this drop.
 
 - **drop:** is what block you want to be dropped. It can be any block, item or creature. Defaults to **DEFAULT** if not specified.
-  - Can also add data/color values - eg. WOOL@RED, CREATURE_CREEPER@POWERED
+  - Supports data/color values - eg. WOOL@RED, CREATURE_CREEPER@POWERED
 
 - **world:** specifies which worlds this applies to. By default drops occur in all worlds.
   - You can also use the list syntax to specify multiple worlds, e.g. _[worlda, worldb]_
