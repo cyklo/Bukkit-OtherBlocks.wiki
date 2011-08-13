@@ -73,14 +73,22 @@ Here are the definitions of what each part of this template does:
   - You can also set a range of values for a randomized quantity, e.g. _quantity: 3-5__
 
 - **damagetool:** (default: 1) lets you set how much damage the event does to the tool you are holding.
-  - This value only applies to tools and armour, things such as dyes will not change colour.
+  - For tools and armour this reduces the durability.
+  - For other items this will remove one item from the stack you are holding.
 
 - **damageattacker:** (default: 0) deals damage to the player/attacker when a block if broken or creature killed.
 
 - **chance:** (default: 100%) lets you set a probability for the drop to occur as a percentage. You can also set values less than 1%, e.g 0.001 for a tenth of a percent.
   - Percentage sign is optional (eg. can be 50% or just 50).
 
-- **event:** optional special events that will occur if this drop is triggered. Events are: LIGHTNING, EXPLOSION, TREE (also TREE@BIG_TREE, TREE@BIRCH, TREE@REDWOOD, TREE@TALL_REDWOOD)
+- **event:** optional special events that will occur if this drop is triggered. Events are: 
+  - LIGHTNING (and LIGHTNING@HARMLESS)
+  - LIGHTNING@PLAYER - strikes the player (if delayed this will still hit the player)
+  - LIGHTNING@PLAYERLOCATION - strikes the player (if delayed this will occur where the player was standing)
+  - EXPLOSION
+  - TREE (also treetypes: TREE@BIG_TREE, TREE@BIRCH, TREE@REDWOOD, TREE@TALL_REDWOOD)
+  - FORCETREE (can include a treetype)
+  - SHEAR (plus UNSHEAR & SHEARTOGGLE) - shear or unshear a sheep
 
 - **weather:** string, or list, of weather conditions this drop applies to.  Can be RAIN, THUNDER or CLEAR.
 
