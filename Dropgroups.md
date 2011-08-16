@@ -1,7 +1,7 @@
 Dropgroups
 ==========
 
-Dropgroups allow for more advanced configuration - by both grouping together particular drops and by allowing default values to be set for the group.
+Dropgroups allow for more advanced configuration by grouping together particular drops with conditions for the group as a whole.
 
 Some examples:
 
@@ -37,3 +37,7 @@ Notes:
 - all *conditions* should work within the dropgroup, all *actions* need to be applied to the drops within.
 
 - be careful with indentation - note that the individual drops need to be indented from the "drops" option.
+
+- drops within a dropgroup can use any conditions and/or actions as per normal.
+
+- a dropgroup cannot contain another dropgroup.
