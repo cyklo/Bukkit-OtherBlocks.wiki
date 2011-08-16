@@ -8,7 +8,6 @@ For the latest download, see the Bukkit forum thread: <http://forums.bukkit.org/
 
 [[Color and Data Values|Color-and-Data-Values]] (a list of valid color or data values)
 
-[[Configuration Parameters]]
 
 Installing and Configuring
 ----------
@@ -85,3 +84,14 @@ otherblocks:
   - The fourth shows a mob drop and the multiworld option. If you kill a creeper, with a diamond sword, in the world called "_creeperworld_", it drops a diamond.
 
   - The final shows the special "leaf decay" event. Leaves decaying drop an apple 10% of the time - less than if you break by hand, in this example.
+
+All config parameters
+----------
+Here is a summarised list of parameters: 
+
+Conditions: tool, toolexcept, quantity, chance, worlds, weather, biomes, time, height, permissions, permissiongroups, exclusive, attackrange, regions.
+
+Actions: drop, color, event, message, damagetool, damageattacker, delay, runcommands.
+
+
+For full usage details see: [[Configuration Parameters]]
