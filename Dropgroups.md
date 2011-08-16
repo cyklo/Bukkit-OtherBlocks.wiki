@@ -31,6 +31,9 @@ Some examples:
 ```
 
 Notes:
+
 - dropgroups must have a name, the name doesn't matter.
+
 - all *conditions* should work within the dropgroup, all *actions* need to be applied to the drops within.
+
 - be careful with indentation - note that the individual drops need to be indented from the "drops" option.
