@@ -28,7 +28,7 @@ otherblocks:
 Modifying alias contents
 ----------
 
-The following example is designed to allow you to easily copy a similar config between different blocks whilst modifying a section of the alias.  Note the use of **<::** as this is what allows you to modify the alias.
+The following example is designed to allow you to easily copy a similar config between different blocks whilst modifying a section of the alias.  Note the use of **<::** (a "merge key") as this is what allows you to modify the alias.
 
 ```
 aliases:
@@ -164,3 +164,10 @@ otherblocks:
 ```
 
 This likely has more practical applications (as you probably wouldn't want to define the `mapcompass` drop more than once.  I might improve this example later with a more practical example if I think of one.
+
+
+References
+--------------
+A nice reference with some advanced examples is in this document [here](http://code.google.com/p/snakeyaml/wiki/Documentation#Aliases) (aliases) and [here](http://code.google.com/p/snakeyaml/wiki/Documentation#Merge) (merges).
+
+Alias nodes are described in the YAML specification [here](http://www.yaml.org/spec/1.2/spec.html#id2786196).  A basic example is also shown in Example 2.24 on that page.
