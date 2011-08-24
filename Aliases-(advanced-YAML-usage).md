@@ -4,6 +4,8 @@ Aliases allow you to define a string/list/number or even a whole block of data, 
 
 Some examples follow:
 
+Simple Example
+----------
 ```
 aliases:
     # example of an alias that defines just a single piece of data
@@ -22,6 +24,9 @@ otherblocks:
 
         # continue with any other custom drops....
 ```
+
+Modifying alias contents
+----------
 
 The following example is designed to allow you to easily copy a similar config between different blocks whilst modifying a section of the alias.  Note the use of **<::** as this is what allows you to modify the alias.
 
@@ -61,6 +66,9 @@ otherblocks:
         - <<: *specitem
           tool: ANY_SPADE
 ```
+
+Defining aliases from modified aliases
+----------
 
 Again a more advanced example.  Pay attention to how `&specitem-pick` is defined from a modification of the `&specitem` alias.
 
@@ -135,3 +143,23 @@ If you missed it here is the specific part defining `&specitem-pick`:
           <<: *specitem  # remember, <<: allows you to modify the alias
           tool: ANY_PICKAXE # change tool from &specitem's ALL value to ANY_PICKAXE
 ```
+
+Use with DropGroups
+----------
+
+Aliases can also be used with [[DropGroups]] to create more complex aliases.
+
+```
+aliases:
+  - dropgroup: mapcompass
+    chance: 0.01%
+    drops:
+      - drop: MAP
+      - drop: COMPASS
+
+otherblocks:
+  SAND:
+    - *map_and_compass
+```
+
+This likely has more practical applications (as you probably wouldn't want to define the `mapcompass` drop more than once.  I might improve this example later with a more practical example if I think of one.
