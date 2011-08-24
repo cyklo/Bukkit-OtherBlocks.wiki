@@ -168,6 +168,6 @@ This likely has more practical applications (as you probably wouldn't want to de
 
 References
 --------------
-A nice reference with some advanced examples is in this document [here](http://code.google.com/p/snakeyaml/wiki/Documentation#Aliases) (aliases) and [here](http://code.google.com/p/snakeyaml/wiki/Documentation#Merge) (merges).
+A nice reference with some advanced examples is shown in the SnakeYAML documentation [here](http://code.google.com/p/snakeyaml/wiki/Documentation#Aliases) (aliases) and [here](http://code.google.com/p/snakeyaml/wiki/Documentation#Merge) (merges).
 
 Alias nodes are described in the YAML specification [here](http://www.yaml.org/spec/1.2/spec.html#id2786196).  A basic example is also shown in Example 2.24 on that page.
