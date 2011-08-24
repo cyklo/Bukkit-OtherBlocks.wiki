@@ -1,39 +1,29 @@
-Just some examples for now, I'll add more documentation later.
+YAML allows you to use an advanced tool called "aliases".  These tricks work in any config file that's written in YAML.
+
+Aliases allow you to define a string/list/number or even a whole block of data, give it a name and recall it later with just that name.  You can even modify sub-sections of the data when recalling the alias.
+
+Some examples follow:
 
 ```
-CREATURE_ZOMBIE:
-    - tool: ALL
+aliases:
+    # example of an alias that defines just a single piece of data
+    - &environ [DAMAGE_ENTITY_EXPLOSION, DAMAGE_FIRE,  DAMAGE_CONTACT, DAMAGE_DROWNING, DAMAGE_FALL, DAMAGE_SUFFOCATION]
+
+    # example of an alias that defines a block of data, using the previously defined alias
+    - &environDropNothing
+      tool: *environ
       drop: NOTHING
-(.... add in all your extra chances of drops here...)
-    - tool: ANY
-      drop: FEATHER
-      toolexcept: &environ [DAMAGE_LAVA, DAMAGE_FIRE, DAMAGE_CONTACT, DAMAGE_DROWNING, DAMAGE_FALL]
-      quantity: 1-3
-      chance: 20
-      world: Aether
-    - tool: ANY
-      drop: APPLE
-      toolexcept: *environ
-      quantity: 1-3
-      chance: 20
-      world: Aether
-```
+      exclusive: 1 # this means that if this drop occurs - none of the others will, unless they have the same number
 
-```
+
 otherblocks:
-    REDSTONE_ORE:
-        - &ironappledesertday
-          tool: IRON_PICKAXE
-          drop: APPLE
-          quantity: 1
-          chance: 30
-          biome: DESERT
-          time: DAY
+    CREATURE_ZOMBIE:
+        - &environDropNothing  # stop mob farming - no environmental drops
 
-        - <<: *ironappledesertday
-          drop: WOOL
-          chance: 20
+        # continue with any other custom drops....
 ```
+
+The following example is designed to allow you to easily copy a similar config between different blocks whilst modifying a section of the alias.  Note the use of **<::** as this is what allows you to modify the alias.
 
 ```
 aliases:
@@ -41,36 +31,56 @@ aliases:
           tool: ALL
           drop: AIR
           damageattacker: 1
-        - &defaultdrop
+        - &dropnothing
+          tool: ALL
+          drop: NOTHING
+          chance: 100
+        - &defaultdroplow  # this alias has a low chance of dropping default item
           tool: ALL
           drop: DEFAULT
           chance: 5
-        - &specitem
+        - &specitem  # this alias is being used specifically for overwriting the "tool" condition later
           tool: ALL
           drop: DEFAULT
           chance: 100
           exclusive: 1
 
-
 otherblocks:
 #stones
     STONE:
-        - <<: *damageall
-        - <<: *defaultdrop
+        - *dropnothing
+        - *damageall
+        - *defaultdroplow
+        - <<: *specitem
+          tool: ANY_PICKAXE
+
+    DIRT:
+        - *dropnothing
+        - *damageall
+        - *defaultdroplow
         - <<: *specitem
           tool: ANY_SPADE
 ```
 
+Again a more advanced example.  Pay attention to how `&specitem-pick` is defined from a modification of the `&specitem` alias.
+
 ```
+    # original example by enelar
     ALIASES:
+
+    #1) With fingers - damage attacker, nothing changed with block. (&damageall)
+    #2) On wrong tool - nothing changed with block. (&wrongtool)
+    #3) On pickaxe, each race individual chance to drop, always drops cobblestone.
+    #4) Kill player else. (Broken with dirt, sand, fish, seeds, etc) (&atata)
+
         - &wrongtool
           tool: ANY
-          replacementblock: DEFAULT
+          drop: DENY
           exclusive: wrong
         - &atata
           damageattacker: 20
           tool: ANY
-          drop: AIR
+          drop: NOTHING
           toolexcept: [ANY_SPADE, ANY_AXE, ANY_HOE, ANY_PICKAXE]
           replacementblock: DEFAULT
           message: "WTF! Wrong item... Non RP playing..."
@@ -81,7 +91,7 @@ otherblocks:
           replacementblock: DEFAULT
           message: "Oh, my fingers!"
           damageattacker: 1
-        - &defaultdrop
+        - &defaultdroplow
           tool: ALL
           drop: DEFAULT
           chance: 5
@@ -102,40 +112,26 @@ otherblocks:
           damageattacker: 8
         - <<: *atata
         - <<: *dropstone
-        - <<: *specitem
+        - &specitem-pick 
+          <<: *specitem
           tool: ANY_PICKAXE
           chance: 40
           permissions: race_a.COAL_ORE
-        - <<: *specitem
-          tool: ANY_PICKAXE
+        - <<: *specitem-pick
           chance: 60
           permissions: race_h.COAL_ORE
-        - <<: *specitem
-          tool: ANY_PICKAXE
+        - <<: *specitem-pick
           chance: 60
           permissions: race_t.COAL_ORE
-          - <<: *specitem
-          tool: ANY_PICKAXE
+        - <<: *specitem-pick
           chance: 5
           permissions: race_r.COAL_ORE
-
-#1) With figers - damage attacker, nothing changed with block. (damageall)
-#2) On wrong tool - nothing changed with block. (wrongtool)
-#3) On pickaxe, each race individual chance to drop, always drops cobblestone.
-#4) Kill player else. (Brocken with dirt, sand, fish, seeds, etc)
 ```
 
+If you missed it here is the specific part defining `&specitem-pick`:
 
 ```
-aliases:
-        - tool: &environ [DAMAGE_ENTITY_EXPLOSION, DAMAGE_FIRE,  DAMAGE_CONTACT, DAMAGE_DROWNING, DAMAGE_FALL, DAMAGE_SUFFOCATION]
-
-otherblocks:
-    CREATURE_ZOMBIE:
-        - tool: *environ
-          drop: NOTHING
-          exclusive: 1    # this means that if this drop occurs - none of the others for this creature will.
-    # put any other drops here, don't need to put tool except
+        - &specitem-pick # note: this alias name must be on it's own line
+          <<: *specitem  # remember, <<: allows you to modify the alias
+          tool: ANY_PICKAXE # change tool from &specitem's ALL value to ANY_PICKAXE
 ```
-
-
