@@ -151,7 +151,8 @@ Aliases can also be used with [[DropGroups]] to create more complex aliases.
 
 ```
 aliases:
-  - dropgroup: mapcompass
+  - &map_and_compass
+    dropgroup: mapcompass
     chance: 0.01%
     drops:
       - drop: MAP
