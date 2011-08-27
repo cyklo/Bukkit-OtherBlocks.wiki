@@ -10,7 +10,7 @@ New features:
 
 New - Not tested
 -----
-* new tool options ([] means optional)
+* new tool options ([ ] means optional)
 ** PROJECTILE_FIREBALL/SNOW_BALL/EGG/FISHING_ROD/ARROW[@PLAYER/DISPENSER]
 ** EXPLOSION_TNT/FIREBALL/CREEPER(or any creature name)
 ** ANY_PROJECTILE/ANY_OBJECT/ANY_CREATURE/ANY_DAMAGE/ANY_BLOCK
