@@ -297,6 +297,9 @@ Note that these values are a superset of those values given in the Material Enum
         <li>CREATURE_SHEEP</li>
         <li>CREATURE_SKELETON</li>
         <li>CREATURE_SLIME</li>
+      </ul>
+* (note: can use @TINY/SMALL/BIG/HUGE/<or use a number from 1 to 32>)
+<br/><ul>
         <li>CREATURE_SPIDER</li>
         <li>CREATURE_SQUID</li>
         <li>CREATURE_WOLF</li>
