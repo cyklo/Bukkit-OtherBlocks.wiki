@@ -20,7 +20,7 @@ aliases:
 
 otherblocks:
     CREATURE_ZOMBIE:
-        - &environDropNothing  # stop mob farming - no environmental drops
+        - *environDropNothing  # stop mob farming - no environmental drops
 
         # continue with any other custom drops....
 ```
@@ -28,7 +28,7 @@ otherblocks:
 Modifying alias contents
 ----------
 
-The following example is designed to allow you to easily copy a similar config between different blocks whilst modifying a section of the alias.  Note the use of **<::** (a "merge key") as this is what allows you to modify the alias.
+The following example is designed to allow you to easily copy a similar config between different blocks whilst modifying a section of the alias.  Note the use of **<<:** (a "merge key") as this is what allows you to modify the alias.
 
 ```
 aliases:
